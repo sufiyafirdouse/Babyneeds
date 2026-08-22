@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Shop — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item active" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search products..."></div><div class="header-right">
+                <button class="btn btn-outline cart-badge" id="cartBtn" onclick="openModal('cartModal')"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cartCount">0</span></button>
+                <div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div>
+                <div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><h1>Baby Shop 🛍️</h1><p class="subtitle">Essential products for your little one</p></div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Diapers">Diapers</button>
+                <button class="filter-btn" data-filter="Wipes">Wipes</button>
+                <button class="filter-btn" data-filter="Baby Food">Baby Food</button>
+                <button class="filter-btn" data-filter="Bottles">Bottles</button>
+                <button class="filter-btn" data-filter="Baby Wash">Baby Wash</button>
+                <button class="filter-btn" data-filter="Lotion">Lotion</button>
+                <button class="filter-btn" data-filter="Toys">Toys</button>
+                <button class="filter-btn" data-filter="Clothing">Clothing</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content" style="max-width:550px">
+            <div class="modal-header"><h3 class="modal-title">🛒 Your Cart</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <div id="cartItems"></div>
+            <div id="cartFooter" style="display:none">
+                <div style="display:flex;justify-content:space-between;padding:16px 0;border-top:2px solid #f0e8f8;margin-top:16px"><span style="font-weight:700;font-size:16px">Total</span><span style="font-weight:800;font-size:18px;color:var(--lavender)" id="cartTotal">₹0</span></div>
+                <div style="display:flex;gap:12px"><button class="btn btn-danger" onclick="clearCart()"><i class="fas fa-trash"></i> Clear</button><button class="btn btn-primary" style="flex:1" onclick="checkout()"><i class="fas fa-credit-card"></i> Checkout</button></div>
+            </div>
+            <div class="empty-state" id="emptyCart"><i class="fas fa-shopping-cart"></i><h3>Your cart is empty</h3><p>Browse products and add items!</p></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    const products = [
+        { id:'p1', name:'Pampers Premium Care', category:'Diapers', price:899, emoji:'🧷', imgClass:'diapers' },
+        { id:'p2', name:'Huggies Wonder Pants', category:'Diapers', price:749, emoji:'🧷', imgClass:'diapers' },
+        { id:'p3', name:'MamyPoko Baby Wipes', category:'Wipes', price:199, emoji:'🧻', imgClass:'wipes' },
+        { id:'p4', name:'Himalaya Gentle Wipes', category:'Wipes', price:149, emoji:'🧻', imgClass:'wipes' },
+        { id:'p5', name:'Cerelac Wheat', category:'Baby Food', price:299, emoji:'🍜', imgClass:'food' },
+        { id:'p6', name:'Nestlé NAN Pro', category:'Baby Food', price:699, emoji:'🍼', imgClass:'food' },
+        { id:'p7', name:'Philips Avent Bottle', category:'Bottles', price:549, emoji:'🍼', imgClass:'bottles' },
+        { id:'p8', name:'Pigeon Feeding Bottle', category:'Bottles', price:399, emoji:'🍼', imgClass:'bottles' },
+        { id:'p9', name:"Johnson's Baby Wash", category:'Baby Wash', price:249, emoji:'🛁', imgClass:'wash' },
+        { id:'p10', name:'Himalaya Baby Wash', category:'Baby Wash', price:199, emoji:'🛁', imgClass:'wash' },
+        { id:'p11', name:'Cetaphil Baby Lotion', category:'Lotion', price:449, emoji:'🧴', imgClass:'lotion' },
+        { id:'p12', name:'Aveeno Baby Lotion', category:'Lotion', price:599, emoji:'🧴', imgClass:'lotion' },
+        { id:'p13', name:'Fisher-Price Rattle', category:'Toys', price:349, emoji:'🧸', imgClass:'toys' },
+        { id:'p14', name:'Soft Plush Teddy', category:'Toys', price:499, emoji:'🧸', imgClass:'toys' },
+        { id:'p15', name:'Cotton Romper Set', category:'Clothing', price:599, emoji:'👶', imgClass:'clothing' },
+        { id:'p16', name:'Baby Mittens & Booties', category:'Clothing', price:249, emoji:'🧤', imgClass:'clothing' }
+    ];
+
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderProducts(); updateCartCount();
+        document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; renderProducts(); }); });
+    });
+
+    function renderProducts() {
+        let items = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+        document.getElementById('productsGrid').innerHTML = items.map(p => `
+            <div class="product-card">
+                <div class="product-image ${p.imgClass}"><span style="font-size:56px">${p.emoji}</span><span class="product-category">${p.category}</span></div>
+                <div class="product-info">
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-price">₹${p.price}</div>
+                    <button class="btn btn-primary btn-sm" style="width:100%" onclick="addToCart('${p.id}')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        let cart = BabyStorage.getAll('cart');
+        const existing = cart.find(c => c.productId === productId);
+        if (existing) { BabyStorage.update('cart', existing.id, { qty: existing.qty + 1 }); }
+        else { BabyStorage.add('cart', { productId, name: product.name, price: product.price, qty: 1 }); }
+        updateCartCount(); showToast(`${product.name} added to cart!`, 'success');
+    }
+
+    function updateCartCount() {
+        const cart = BabyStorage.getAll('cart');
+        const total = cart.reduce((s, c) => s + c.qty, 0);
+        document.getElementById('cartCount').textContent = total;
+        document.getElementById('cartCount').style.display = total > 0 ? 'flex' : 'none';
+    }
+
+    function renderCart() {
+        const cart = BabyStorage.getAll('cart');
+        const itemsDiv = document.getElementById('cartItems'), footer = document.getElementById('cartFooter'), empty = document.getElementById('emptyCart');
+        if (cart.length === 0) { itemsDiv.innerHTML = ''; footer.style.display = 'none'; empty.style.display = 'block'; return; }
+        empty.style.display = 'none'; footer.style.display = 'block';
+        let total = 0;
+        itemsDiv.innerHTML = cart.map(c => { const sub = c.price * c.qty; total += sub; return `
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f4f0fa">
+                <div style="flex:1"><div style="font-weight:700;font-size:14px">${c.name}</div><div style="font-size:12px;color:var(--text-light)">₹${c.price} × ${c.qty}</div></div>
+                <div style="font-weight:700;color:var(--lavender)">₹${sub}</div>
+                <button class="btn btn-icon btn-danger sm" onclick="removeFromCart('${c.id}')"><i class="fas fa-times"></i></button>
+            </div>`; }).join('');
+        document.getElementById('cartTotal').textContent = '₹' + total;
+    }
+
+    function removeFromCart(id) { BabyStorage.delete('cart', id); renderCart(); updateCartCount(); showToast('Item removed', 'info'); }
+    function clearCart() { BabyStorage.set('cart', []); renderCart(); updateCartCount(); showToast('Cart cleared', 'info'); }
+    function checkout() { showToast('Checkout feature coming soon! 🛒', 'info'); }
+
+    // Override openModal for cart
+    const origOpen = window.openModal;
+    window.openModal = function(id) { if (id === 'cartModal') renderCart(); origOpen(id); };
+    </script>
+</body>
+</html>

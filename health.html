@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item active" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><h1>Health & Wellness 💗</h1><p class="subtitle">Keep track of your baby's health</p></div>
+
+            <div class="health-status-card">
+                <div class="health-status-icon">💚</div>
+                <div class="health-status-info"><h3>All Good!</h3><p>Your baby is healthy and growing well.</p></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="content-card">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-user-doctor"></i> Upcoming Doctor Visit</h3></div>
+                    <div id="doctorVisit"></div>
+                    <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="openModal('doctorModal')"><i class="fas fa-plus"></i> Schedule Visit</button>
+                </div>
+                <div class="content-card">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-syringe"></i> Vaccination Overview</h3></div>
+                    <div id="vaccineOverview" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+                    <a href="vaccination.html" class="btn btn-secondary btn-sm" style="margin-top:16px"><i class="fas fa-arrow-right"></i> View All Vaccinations</a>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-clipboard-list"></i> Recent Checkups</h3><button class="btn btn-secondary btn-sm" onclick="openModal('checkupModal')"><i class="fas fa-plus"></i> Add Checkup</button></div>
+                <div class="data-table-wrapper"><table class="data-table"><thead><tr><th>Date</th><th>Type</th><th>Doctor</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="checkupsTable"></tbody></table></div>
+                <div class="empty-state" id="emptyCheckups" style="display:none"><i class="fas fa-stethoscope"></i><h3>No checkups recorded</h3><p>Add your baby's first checkup!</p></div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-lightbulb"></i> Health Tips</h3></div>
+                <div class="stats-grid">
+                    <div class="stat-card green"><div class="stat-icon green" style="margin-bottom:12px"><i class="fas fa-hand-sparkles"></i></div><div class="stat-label">Hygiene</div><div class="stat-sub">Wash hands before handling baby. Keep nails trimmed.</div></div>
+                    <div class="stat-card blue"><div class="stat-icon blue" style="margin-bottom:12px"><i class="fas fa-temperature-half"></i></div><div class="stat-label">Temperature</div><div class="stat-sub">Normal baby temp is 36.5-37.5°C. Consult doctor if above 38°C.</div></div>
+                    <div class="stat-card pink"><div class="stat-icon pink" style="margin-bottom:12px"><i class="fas fa-shield-heart"></i></div><div class="stat-label">Immunity</div><div class="stat-sub">Breastfeeding boosts immunity. Keep vaccinations up to date.</div></div>
+                </div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="checkupModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">🩺 Add Checkup</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="checkupForm">
+                <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="ckDate" required></div>
+                <div class="form-group"><label class="form-label">Type</label><div class="option-cards"><div class="option-card"><input type="radio" name="ckType" id="ck1" value="Routine" checked><label for="ck1">Routine</label></div><div class="option-card"><input type="radio" name="ckType" id="ck2" value="Vaccination"><label for="ck2">Vaccination</label></div><div class="option-card"><input type="radio" name="ckType" id="ck3" value="Sick Visit"><label for="ck3">Sick Visit</label></div></div></div>
+                <div class="form-group"><label class="form-label">Doctor Name</label><input class="form-input" id="ckDoctor" placeholder="Dr. Smith"></div>
+                <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="ckNotes" placeholder="Checkup notes..."></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="doctorModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">👨‍⚕️ Schedule Doctor Visit</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="doctorForm">
+                <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="drTitle" placeholder="Pediatrician Checkup" required></div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="drDate" required></div><div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="drTime" required></div></div>
+                <div class="form-group"><label class="form-label">Doctor Name</label><input class="form-input" id="drName" placeholder="Dr. Smith"></div>
+                <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="drNotes"></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('ckDate').value = new Date().toISOString().split('T')[0];
+        loadDoctorVisit(); loadCheckups(); loadVaccineOverview();
+
+        document.getElementById('checkupForm').addEventListener('submit', e => { e.preventDefault();
+            BabyStorage.add('checkups', { date: document.getElementById('ckDate').value, type: document.querySelector('input[name="ckType"]:checked').value, doctor: document.getElementById('ckDoctor').value, notes: document.getElementById('ckNotes').value });
+            closeModal('checkupModal'); e.target.reset(); document.getElementById('ckDate').value = new Date().toISOString().split('T')[0]; loadCheckups(); showToast('Checkup added!', 'success');
+        });
+        document.getElementById('doctorForm').addEventListener('submit', e => { e.preventDefault();
+            BabyStorage.add('reminders', { title: document.getElementById('drTitle').value, type: 'doctor', time: document.getElementById('drTime').value, date: document.getElementById('drDate').value, repeat: 'Once', active: true });
+            closeModal('doctorModal'); e.target.reset(); loadDoctorVisit(); showToast('Doctor visit scheduled!', 'success');
+        });
+    });
+
+    function loadDoctorVisit() {
+        const reminders = BabyStorage.getAll('reminders').filter(r => r.type === 'doctor' && r.active);
+        const container = document.getElementById('doctorVisit');
+        if (reminders.length > 0) {
+            const r = reminders[0];
+            container.innerHTML = `<div style="background:var(--pastel-yellow);padding:16px;border-radius:12px"><p style="font-weight:700;color:var(--text-dark)">${r.title}</p><p style="font-size:13px;color:var(--text-light)"><i class="fas fa-calendar"></i> ${BabyStorage.formatDate(r.date)} at ${BabyStorage.formatTime(r.time)}</p></div>`;
+        } else { container.innerHTML = '<p style="color:var(--text-light)">No upcoming visits scheduled.</p>'; }
+    }
+
+    function loadCheckups() {
+        const checkups = BabyStorage.getAll('checkups');
+        const tbody = document.getElementById('checkupsTable'), empty = document.getElementById('emptyCheckups');
+        if (checkups.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        tbody.innerHTML = checkups.map(c => `<tr><td>${BabyStorage.formatDate(c.date)}</td><td><span class="badge badge-completed">${c.type}</span></td><td>${c.doctor || '--'}</td><td>${c.notes || '--'}</td><td><button class="btn btn-icon btn-danger sm" onclick="deleteCheckup('${c.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    }
+
+    function deleteCheckup(id) { BabyStorage.delete('checkups', id); loadCheckups(); showToast('Checkup deleted', 'info'); }
+
+    function loadVaccineOverview() {
+        const v = BabyStorage.getAll('vaccinations');
+        const completed = v.filter(x => x.status === 'completed').length;
+        const dueSoon = v.filter(x => x.status === 'due-soon').length;
+        const upcoming = v.filter(x => x.status === 'upcoming').length;
+        document.getElementById('vaccineOverview').innerHTML = `
+            <span class="badge badge-completed" style="padding:8px 16px;font-size:13px">✅ ${completed} Completed</span>
+            <span class="badge badge-due-soon" style="padding:8px 16px;font-size:13px">⚠️ ${dueSoon} Due Soon</span>
+            <span class="badge badge-upcoming" style="padding:8px 16px;font-size:13px">📅 ${upcoming} Upcoming</span>`;
+    }
+    </script>
+</body>
+</html>

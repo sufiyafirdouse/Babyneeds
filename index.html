@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div>
+                <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active" data-page="home"><i class="fas fa-home"></i><span>Home</span></a>
+                <a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a>
+                <a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a>
+                <a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a>
+                <a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a>
+                <a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a>
+                <a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a>
+                <a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a>
+                <a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a>
+                <a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a>
+                <a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a>
+                <a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a>
+                <a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+                <div class="header-right">
+                    <div class="notification-wrapper">
+                        <button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div>
+                            <div class="notif-list" id="notifList"></div>
+                        </div>
+                    </div>
+                    <div class="baby-profile-mini">
+                        <div class="baby-avatar-mini"><i class="fas fa-baby"></i></div>
+                        <div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-header">
+                <h1>Welcome, Mom! 👋</h1>
+                <p class="subtitle">Here's what your baby needs today.</p>
+            </div>
+
+            <!-- Status Cards -->
+            <div class="dashboard-status-grid" id="statusGrid">
+                <div class="status-card" style="background:var(--pastel-pink)"><div class="status-emoji">🍼</div><div class="status-title">Feeding</div><div class="status-value" id="feedStatus">Next in 2 hrs</div><div class="status-sub" id="feedSub">10:00 AM</div></div>
+                <div class="status-card" style="background:var(--pastel-blue)"><div class="status-emoji">🧷</div><div class="status-title">Diaper</div><div class="status-value" id="diaperStatus">Last change</div><div class="status-sub" id="diaperSub">1 hr ago</div></div>
+                <div class="status-card" style="background:var(--pastel-purple)"><div class="status-emoji">🌙</div><div class="status-title">Sleep</div><div class="status-value" id="sleepStatus">Total Sleep</div><div class="status-sub" id="sleepSub">10h 30m</div></div>
+                <div class="status-card" style="background:var(--pastel-green)"><div class="status-emoji">📈</div><div class="status-title">Growth</div><div class="status-value" id="growthStatus">7.2 kg</div><div class="status-sub positive" id="growthSub">+0.3 kg this month</div></div>
+                <div class="status-card" style="background:var(--pastel-yellow)"><div class="status-emoji">💗</div><div class="status-title">Health</div><div class="status-value" id="healthStatus">All good!</div><div class="status-sub" id="healthSub">No issues</div></div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Today's Schedule -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-calendar-day"></i> Today's Schedule</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="openModal('scheduleModal')"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <div class="timeline" id="scheduleTimeline"></div>
+                </div>
+                <!-- Quick Add -->
+                <div class="content-card">
+                    <div class="card-header"><h3 class="card-title"><i class="fas fa-plus-circle"></i> Quick Add</h3></div>
+                    <div class="quick-add-grid">
+                        <button class="quick-add-btn" onclick="openModal('feedingModal')"><span class="emoji">🍼</span><span>Feeding</span></button>
+                        <button class="quick-add-btn" onclick="openModal('diaperModal')"><span class="emoji">🧷</span><span>Diaper</span></button>
+                        <button class="quick-add-btn" onclick="openModal('sleepModal')"><span class="emoji">🌙</span><span>Sleep</span></button>
+                        <button class="quick-add-btn" onclick="openModal('weightModal')"><span class="emoji">⚖️</span><span>Weight</span></button>
+                        <button class="quick-add-btn" onclick="openModal('medicineModal')"><span class="emoji">💊</span><span>Medicine</span></button>
+                        <button class="quick-add-btn" onclick="openModal('noteModal')"><span class="emoji">📝</span><span>Note</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <!-- Feeding Modal -->
+    <div class="modal-overlay" id="feedingModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">🍼 Add Feeding</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="feedingForm">
+                <div class="form-group"><label class="form-label">Baby</label><input class="form-input" value="Aarav" id="feedBaby" readonly></div>
+                <div class="form-group"><label class="form-label">Type</label>
+                    <div class="option-cards">
+                        <div class="option-card"><input type="radio" name="feedType" id="ft1" value="Breastfeeding" checked><label for="ft1">🤱 Breastfeeding</label></div>
+                        <div class="option-card"><input type="radio" name="feedType" id="ft2" value="Bottle"><label for="ft2">🍼 Bottle</label></div>
+                        <div class="option-card"><input type="radio" name="feedType" id="ft3" value="Solid Food"><label for="ft3">🥣 Solid Food</label></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="feedDate"></div>
+                    <div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="feedTime"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Quantity (ml)</label><input type="number" class="form-input" id="feedQty" placeholder="120"></div>
+                    <div class="form-group"><label class="form-label">Duration (min)</label><input type="number" class="form-input" id="feedDur" placeholder="15"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Diaper Modal -->
+    <div class="modal-overlay" id="diaperModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">🧷 Add Diaper Change</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="diaperForm">
+                <div class="form-group"><label class="form-label">Type</label>
+                    <div class="option-cards">
+                        <div class="option-card"><input type="radio" name="diaperType" id="dt1" value="Wet" checked><label for="dt1">💧 Wet</label></div>
+                        <div class="option-card"><input type="radio" name="diaperType" id="dt2" value="Dirty"><label for="dt2">💩 Dirty</label></div>
+                        <div class="option-card"><input type="radio" name="diaperType" id="dt3" value="Mixed"><label for="dt3">🔄 Mixed</label></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="diapDate"></div>
+                    <div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="diapTime"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="diapNotes" placeholder="Any notes..."></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sleep Modal -->
+    <div class="modal-overlay" id="sleepModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">🌙 Add Sleep</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="sleepForm">
+                <div class="form-group"><label class="form-label">Type</label>
+                    <div class="option-cards">
+                        <div class="option-card"><input type="radio" name="sleepType" id="st1" value="Night" checked><label for="st1">🌙 Night</label></div>
+                        <div class="option-card"><input type="radio" name="sleepType" id="st2" value="Nap"><label for="st2">😴 Nap</label></div>
+                    </div>
+                </div>
+                <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="slpDate"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Start Time</label><input type="time" class="form-input" id="slpStart"></div>
+                    <div class="form-group"><label class="form-label">End Time</label><input type="time" class="form-input" id="slpEnd"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Weight Modal -->
+    <div class="modal-overlay" id="weightModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">⚖️ Add Measurement</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="weightForm">
+                <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="wDate"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Weight (kg)</label><input type="number" step="0.1" class="form-input" id="wWeight" placeholder="7.2"></div>
+                    <div class="form-group"><label class="form-label">Height (cm)</label><input type="number" step="0.1" class="form-input" id="wHeight" placeholder="67"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Head Circumference (cm)</label><input type="number" step="0.1" class="form-input" id="wHead" placeholder="43"></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Medicine Modal -->
+    <div class="modal-overlay" id="medicineModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">💊 Add Medicine</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="medicineForm">
+                <div class="form-group"><label class="form-label">Medicine Name</label><input class="form-input" id="medName" placeholder="Vitamin D" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="medTime"></div>
+                    <div class="form-group"><label class="form-label">Dosage</label><input class="form-input" id="medDose" placeholder="0.5 ml"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="medNotes" placeholder="Any notes..."></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">📝 Add Note</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="noteForm">
+                <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="noteTitle" placeholder="Note title" required></div>
+                <div class="form-group"><label class="form-label">Note</label><textarea class="form-textarea" id="noteText" placeholder="Write your note..." rows="4"></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div class="modal-overlay" id="scheduleModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">📅 Add Schedule Item</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="scheduleForm">
+                <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="schTitle" placeholder="Activity name" required></div>
+                <div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="schTime" required></div>
+                <div class="form-group"><label class="form-label">Icon</label>
+                    <div class="option-cards">
+                        <div class="option-card"><input type="radio" name="schIcon" id="si1" value="fas fa-bottle-water" checked><label for="si1">🍼</label></div>
+                        <div class="option-card"><input type="radio" name="schIcon" id="si2" value="fas fa-toilet-paper"><label for="si2">🧷</label></div>
+                        <div class="option-card"><input type="radio" name="schIcon" id="si3" value="fas fa-moon"><label for="si3">🌙</label></div>
+                        <div class="option-card"><input type="radio" name="schIcon" id="si4" value="fas fa-utensils"><label for="si4">🍽️</label></div>
+                        <div class="option-card"><input type="radio" name="schIcon" id="si5" value="fas fa-bath"><label for="si5">🛁</label></div>
+                        <div class="option-card"><input type="radio" name="schIcon" id="si6" value="fas fa-bed"><label for="si6">🛏️</label></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/tracker.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const profile = BabyStorage.get('babyProfile');
+        document.getElementById('feedBaby').value = profile.name || 'Aarav';
+        document.getElementById('feedDate').value = getTodayDate();
+        document.getElementById('feedTime').value = getCurrentTime();
+        document.getElementById('diapDate').value = getTodayDate();
+        document.getElementById('diapTime').value = getCurrentTime();
+        document.getElementById('slpDate').value = getTodayDate();
+        document.getElementById('wDate').value = getTodayDate();
+        document.getElementById('medTime').value = getCurrentTime();
+
+        updateDashboardStats();
+        renderSchedule();
+
+        // Form handlers
+        document.getElementById('feedingForm').addEventListener('submit', e => {
+            e.preventDefault();
+            BabyStorage.add('feedings', { date: document.getElementById('feedDate').value, time: document.getElementById('feedTime').value, type: document.querySelector('input[name="feedType"]:checked').value, quantity: document.getElementById('feedQty').value || '0', duration: document.getElementById('feedDur').value || '0', status: 'completed' });
+            closeModal('feedingModal'); e.target.reset(); document.getElementById('feedDate').value = getTodayDate(); document.getElementById('feedTime').value = getCurrentTime(); document.getElementById('feedBaby').value = profile.name;
+            showToast('Feeding recorded successfully!', 'success'); updateDashboardStats();
+        });
+        document.getElementById('diaperForm').addEventListener('submit', e => {
+            e.preventDefault();
+            BabyStorage.add('diapers', { date: document.getElementById('diapDate').value, time: document.getElementById('diapTime').value, type: document.querySelector('input[name="diaperType"]:checked').value, notes: document.getElementById('diapNotes').value, status: 'logged' });
+            closeModal('diaperModal'); e.target.reset(); document.getElementById('diapDate').value = getTodayDate(); document.getElementById('diapTime').value = getCurrentTime();
+            showToast('Diaper change recorded!', 'success'); updateDashboardStats();
+        });
+        document.getElementById('sleepForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const start = document.getElementById('slpStart').value, end = document.getElementById('slpEnd').value;
+            if (!start || !end) { showToast('Please enter start and end times', 'warning'); return; }
+            let dur = (parseInt(end.split(':')[0]) * 60 + parseInt(end.split(':')[1])) - (parseInt(start.split(':')[0]) * 60 + parseInt(start.split(':')[1]));
+            if (dur < 0) dur += 1440;
+            BabyStorage.add('sleepRecords', { date: document.getElementById('slpDate').value, startTime: start, endTime: end, type: document.querySelector('input[name="sleepType"]:checked').value, duration: dur });
+            closeModal('sleepModal'); e.target.reset(); document.getElementById('slpDate').value = getTodayDate();
+            showToast('Sleep recorded!', 'success'); updateDashboardStats();
+        });
+        document.getElementById('weightForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const w = document.getElementById('wWeight').value, h = document.getElementById('wHeight').value, hc = document.getElementById('wHead').value;
+            if (!w && !h && !hc) { showToast('Please enter at least one measurement', 'warning'); return; }
+            BabyStorage.add('growthRecords', { date: document.getElementById('wDate').value, weight: w || '', height: h || '', headCircumference: hc || '' });
+            if (w) { const p = BabyStorage.get('babyProfile'); p.weight = w; if (h) p.height = h; if (hc) p.headCircumference = hc; BabyStorage.set('babyProfile', p); }
+            closeModal('weightModal'); e.target.reset(); document.getElementById('wDate').value = getTodayDate();
+            showToast('Measurement saved!', 'success'); updateDashboardStats();
+        });
+        document.getElementById('medicineForm').addEventListener('submit', e => {
+            e.preventDefault();
+            BabyStorage.add('notes', { date: getTodayDate(), time: document.getElementById('medTime').value, type: 'medicine', title: document.getElementById('medName').value, dosage: document.getElementById('medDose').value, notes: document.getElementById('medNotes').value });
+            closeModal('medicineModal'); e.target.reset(); document.getElementById('medTime').value = getCurrentTime();
+            showToast('Medicine logged!', 'success');
+        });
+        document.getElementById('noteForm').addEventListener('submit', e => {
+            e.preventDefault();
+            BabyStorage.add('notes', { date: getTodayDate(), type: 'note', title: document.getElementById('noteTitle').value, notes: document.getElementById('noteText').value });
+            closeModal('noteModal'); e.target.reset();
+            showToast('Note saved!', 'success');
+        });
+        document.getElementById('scheduleForm').addEventListener('submit', e => {
+            e.preventDefault();
+            BabyStorage.add('schedule', { time: document.getElementById('schTime').value, title: document.getElementById('schTitle').value, icon: document.querySelector('input[name="schIcon"]:checked').value, completed: false });
+            closeModal('scheduleModal'); e.target.reset();
+            showToast('Schedule item added!', 'success'); renderSchedule();
+        });
+    });
+
+    function updateDashboardStats() {
+        const today = BabyStorage.today();
+        // Feeding
+        const feedings = BabyStorage.getAll('feedings').filter(f => f.date === today);
+        const lastFeed = feedings.length > 0 ? feedings[0] : null;
+        document.getElementById('feedStatus').textContent = lastFeed ? 'Next in 2 hrs' : 'No feeds yet';
+        document.getElementById('feedSub').textContent = lastFeed ? BabyStorage.formatTime(lastFeed.time) : 'Add a feeding';
+        // Diaper
+        const diapers = BabyStorage.getAll('diapers').filter(d => d.date === today);
+        document.getElementById('diaperStatus').textContent = diapers.length + ' changes';
+        document.getElementById('diaperSub').textContent = diapers.length > 0 ? TrackerUtils.timeSinceLastEntry('diapers') : 'No changes yet';
+        // Sleep
+        const sleeps = BabyStorage.getAll('sleepRecords').filter(s => s.date === today);
+        const totalSleep = sleeps.reduce((s, r) => s + (r.duration || 0), 0);
+        document.getElementById('sleepStatus').textContent = 'Total Sleep';
+        document.getElementById('sleepSub').textContent = TrackerUtils.formatDuration(totalSleep);
+        // Growth
+        const growth = BabyStorage.getAll('growthRecords');
+        if (growth.length > 0) {
+            document.getElementById('growthStatus').textContent = growth[0].weight + ' kg';
+            if (growth.length > 1) { const diff = (parseFloat(growth[0].weight) - parseFloat(growth[1].weight)).toFixed(1); document.getElementById('growthSub').textContent = (diff >= 0 ? '+' : '') + diff + ' kg this month'; }
+        }
+    }
+
+    function renderSchedule() {
+        const container = document.getElementById('scheduleTimeline');
+        const schedule = BabyStorage.getAll('schedule').sort((a, b) => a.time.localeCompare(b.time));
+        container.innerHTML = schedule.map(item => `
+            <div class="timeline-item ${item.completed ? 'completed' : ''}" data-id="${item.id}">
+                <div class="timeline-dot"></div>
+                <div class="timeline-icon"><i class="${item.icon}"></i></div>
+                <div class="timeline-content">
+                    <div class="timeline-time">${BabyStorage.formatTime(item.time)}</div>
+                    <div class="timeline-title">${item.title}</div>
+                </div>
+                <div class="timeline-actions">
+                    <button class="btn btn-icon btn-success sm" onclick="toggleSchedule('${item.id}')" title="Toggle"><i class="fas fa-check"></i></button>
+                    <button class="btn btn-icon btn-danger sm" onclick="deleteSchedule('${item.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleSchedule(id) {
+        const items = BabyStorage.getAll('schedule');
+        const item = items.find(i => i.id === id);
+        if (item) { BabyStorage.update('schedule', id, { completed: !item.completed }); renderSchedule(); showToast(item.completed ? 'Marked as pending' : 'Marked as done! ✅', 'success'); }
+    }
+
+    function deleteSchedule(id) {
+        BabyStorage.delete('schedule', id); renderSchedule(); showToast('Schedule item removed', 'info');
+    }
+    </script>
+</body>
+</html>

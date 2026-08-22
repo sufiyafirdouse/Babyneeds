@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Baby — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a>
+                <a href="baby.html" class="nav-item active" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a>
+                <a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a>
+                <a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a>
+                <a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a>
+                <a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a>
+                <a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a>
+                <a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a>
+                <a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a>
+                <a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a>
+                <a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a>
+                <a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a>
+                <a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+                <div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div>
+                <div class="header-right">
+                    <div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div>
+                    <div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div>
+                </div>
+            </header>
+
+            <div class="page-header">
+                <h1>My Baby 👶</h1>
+                <p class="subtitle">Your little one's profile</p>
+            </div>
+
+            <div class="profile-card" id="profileCard">
+                <div class="profile-avatar"><i class="fas fa-baby"></i></div>
+                <h2 class="profile-name" id="profName">Aarav</h2>
+                <p class="profile-age" id="profAge">6 months old</p>
+                <button class="btn btn-primary" onclick="openModal('editProfileModal')"><i class="fas fa-edit"></i> Edit Profile</button>
+                <div class="profile-details" style="margin-top:28px">
+                    <div class="profile-detail-item"><div class="profile-detail-label">Date of Birth</div><div class="profile-detail-value" id="profDob">Feb 22, 2026</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Gender</div><div class="profile-detail-value" id="profGender">Male</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Weight</div><div class="profile-detail-value" id="profWeight">7.2 kg</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Height</div><div class="profile-detail-value" id="profHeight">67 cm</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Head Circumference</div><div class="profile-detail-value" id="profHead">43 cm</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Blood Group</div><div class="profile-detail-value" id="profBlood">B+</div></div>
+                </div>
+            </div>
+
+            <div class="content-card" style="margin-top:24px">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-user-friends"></i> Parent Information</h3></div>
+                <div class="profile-details">
+                    <div class="profile-detail-item"><div class="profile-detail-label">Parent Name</div><div class="profile-detail-value" id="profParent">Priya</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Phone</div><div class="profile-detail-value" id="profPhone">9876543210</div></div>
+                    <div class="profile-detail-item"><div class="profile-detail-label">Email</div><div class="profile-detail-value" id="profEmail">priya@email.com</div></div>
+                </div>
+            </div>
+
+            <div class="content-card" style="margin-top:24px">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-pie"></i> Quick Stats</h3></div>
+                <div class="stats-grid">
+                    <div class="stat-card pink"><div class="stat-card-header"><div class="stat-icon pink"><i class="fas fa-bottle-water"></i></div></div><div class="stat-label">Feedings Today</div><div class="stat-value" id="qsFeedings">0</div></div>
+                    <div class="stat-card blue"><div class="stat-card-header"><div class="stat-icon blue"><i class="fas fa-toilet-paper"></i></div></div><div class="stat-label">Diaper Changes</div><div class="stat-value" id="qsDiapers">0</div></div>
+                    <div class="stat-card purple"><div class="stat-card-header"><div class="stat-icon purple"><i class="fas fa-moon"></i></div></div><div class="stat-label">Sleep Today</div><div class="stat-value" id="qsSleep">0h</div></div>
+                    <div class="stat-card green"><div class="stat-card-header"><div class="stat-icon green"><i class="fas fa-calendar-days"></i></div></div><div class="stat-label">Days Since Birth</div><div class="stat-value" id="qsDays">0</div></div>
+                </div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">✏️ Edit Profile</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="editProfileForm">
+                <div class="form-group"><label class="form-label">Baby Name</label><input class="form-input" id="epName" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Date of Birth</label><input type="date" class="form-input" id="epDob"></div>
+                    <div class="form-group"><label class="form-label">Gender</label><select class="form-select" id="epGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Weight (kg)</label><input type="number" step="0.1" class="form-input" id="epWeight"></div>
+                    <div class="form-group"><label class="form-label">Height (cm)</label><input type="number" step="0.1" class="form-input" id="epHeight"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Head Circ. (cm)</label><input type="number" step="0.1" class="form-input" id="epHead"></div>
+                    <div class="form-group"><label class="form-label">Blood Group</label><input class="form-input" id="epBlood"></div>
+                </div>
+                <div class="form-group"><label class="form-label">Parent Name</label><input class="form-input" id="epParent"></div>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="epPhone"></div>
+                    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="epEmail"></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save Changes</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/tracker.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfile();
+        loadQuickStats();
+
+        document.getElementById('editProfileForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const p = { name: document.getElementById('epName').value, dob: document.getElementById('epDob').value, gender: document.getElementById('epGender').value, weight: document.getElementById('epWeight').value, height: document.getElementById('epHeight').value, headCircumference: document.getElementById('epHead').value, bloodGroup: document.getElementById('epBlood').value, parentName: document.getElementById('epParent').value, parentPhone: document.getElementById('epPhone').value, parentEmail: document.getElementById('epEmail').value };
+            BabyStorage.set('babyProfile', p);
+            closeModal('editProfileModal');
+            loadProfile();
+            initHeaderBabyInfo();
+            showToast('Profile updated successfully!', 'success');
+        });
+    });
+
+    function loadProfile() {
+        const p = BabyStorage.get('babyProfile');
+        document.getElementById('profName').textContent = p.name;
+        document.getElementById('profAge').textContent = BabyStorage.getBabyAge() + ' old';
+        document.getElementById('profDob').textContent = BabyStorage.formatDate(p.dob);
+        document.getElementById('profGender').textContent = p.gender;
+        document.getElementById('profWeight').textContent = p.weight + ' kg';
+        document.getElementById('profHeight').textContent = p.height + ' cm';
+        document.getElementById('profHead').textContent = p.headCircumference + ' cm';
+        document.getElementById('profBlood').textContent = p.bloodGroup;
+        document.getElementById('profParent').textContent = p.parentName;
+        document.getElementById('profPhone').textContent = p.parentPhone;
+        document.getElementById('profEmail').textContent = p.parentEmail;
+        // Fill edit form
+        document.getElementById('epName').value = p.name;
+        document.getElementById('epDob').value = p.dob;
+        document.getElementById('epGender').value = p.gender;
+        document.getElementById('epWeight').value = p.weight;
+        document.getElementById('epHeight').value = p.height;
+        document.getElementById('epHead').value = p.headCircumference;
+        document.getElementById('epBlood').value = p.bloodGroup;
+        document.getElementById('epParent').value = p.parentName;
+        document.getElementById('epPhone').value = p.parentPhone;
+        document.getElementById('epEmail').value = p.parentEmail;
+    }
+
+    function loadQuickStats() {
+        const today = BabyStorage.today();
+        document.getElementById('qsFeedings').textContent = BabyStorage.getAll('feedings').filter(f => f.date === today).length;
+        document.getElementById('qsDiapers').textContent = BabyStorage.getAll('diapers').filter(d => d.date === today).length;
+        const sleepMin = BabyStorage.getAll('sleepRecords').filter(s => s.date === today).reduce((t, s) => t + (s.duration || 0), 0);
+        document.getElementById('qsSleep').textContent = TrackerUtils.formatDuration(sleepMin);
+        const dob = new Date(BabyStorage.get('babyProfile').dob);
+        document.getElementById('qsDays').textContent = Math.floor((new Date() - dob) / 86400000);
+    }
+    </script>
+</body>
+</html>

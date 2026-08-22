@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feeding Tracker — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item active" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><div class="page-header-row"><div><h1>Feeding Tracker 🍼</h1><p class="subtitle">Track your baby's feeding schedule</p></div><button class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Feeding</button></div></div>
+
+            <div class="stats-grid" id="feedingStats">
+                <div class="stat-card pink"><div class="stat-card-header"><div class="stat-icon pink"><i class="fas fa-utensils"></i></div></div><div class="stat-label">Today's Feedings</div><div class="stat-value" id="statCount">0</div></div>
+                <div class="stat-card blue"><div class="stat-card-header"><div class="stat-icon blue"><i class="fas fa-flask"></i></div></div><div class="stat-label">Total Quantity</div><div class="stat-value" id="statQty">0 ml</div></div>
+                <div class="stat-card green"><div class="stat-card-header"><div class="stat-icon green"><i class="fas fa-clock"></i></div></div><div class="stat-label">Last Feeding</div><div class="stat-value" id="statLast">--</div></div>
+                <div class="stat-card purple"><div class="stat-card-header"><div class="stat-icon purple"><i class="fas fa-forward"></i></div></div><div class="stat-label">Next Feeding</div><div class="stat-value" id="statNext">--</div></div>
+            </div>
+
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Breastfeeding">🤱 Breastfeeding</button>
+                <button class="filter-btn" data-filter="Bottle">🍼 Bottle</button>
+                <button class="filter-btn" data-filter="Solid Food">🥣 Solid Food</button>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-list"></i> Feeding History</h3></div>
+                <div class="data-table-wrapper"><table class="data-table"><thead><tr><th>Time</th><th>Type</th><th>Quantity</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="feedingTable"></tbody></table></div>
+                <div class="empty-state" id="emptyState" style="display:none"><i class="fas fa-bottle-water"></i><h3>No feedings recorded</h3><p>Add your first feeding to start tracking!</p></div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-bar"></i> Weekly Overview</h3></div>
+                <div class="chart-container"><div class="bar-chart" id="weeklyChart"></div></div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="feedModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title" id="feedModalTitle">🍼 Add Feeding</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="feedForm">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label class="form-label">Type</label><div class="option-cards"><div class="option-card"><input type="radio" name="fType" id="fT1" value="Breastfeeding" checked><label for="fT1">🤱 Breastfeeding</label></div><div class="option-card"><input type="radio" name="fType" id="fT2" value="Bottle"><label for="fT2">🍼 Bottle</label></div><div class="option-card"><input type="radio" name="fType" id="fT3" value="Solid Food"><label for="fT3">🥣 Solid Food</label></div></div></div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="fDate"></div><div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="fTime" required></div></div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Quantity (ml)</label><input type="number" class="form-input" id="fQty" placeholder="120"></div><div class="form-group"><label class="form-label">Duration (min)</label><input type="number" class="form-input" id="fDur" placeholder="15"></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/tracker.js"></script>
+    <script>
+    let currentFilter = 'all';
+    document.addEventListener('DOMContentLoaded', () => {
+        refreshAll();
+        document.getElementById('fDate').value = getTodayDate();
+        document.getElementById('fTime').value = getCurrentTime();
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        document.getElementById('feedForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const data = { date: document.getElementById('fDate').value, time: document.getElementById('fTime').value, type: document.querySelector('input[name="fType"]:checked').value, quantity: document.getElementById('fQty').value || '0', duration: document.getElementById('fDur').value || '0', status: 'completed' };
+            const editId = document.getElementById('editId').value;
+            if (editId) { BabyStorage.update('feedings', editId, data); showToast('Feeding updated!', 'success'); }
+            else { BabyStorage.add('feedings', data); showToast('Feeding recorded!', 'success'); }
+            closeModal('feedModal'); refreshAll(); resetForm();
+        });
+    });
+
+    function openAddModal() { resetForm(); document.getElementById('feedModalTitle').textContent = '🍼 Add Feeding'; openModal('feedModal'); }
+    function resetForm() { document.getElementById('feedForm').reset(); document.getElementById('editId').value = ''; document.getElementById('fDate').value = getTodayDate(); document.getElementById('fTime').value = getCurrentTime(); }
+
+    function editFeeding(id) {
+        const item = BabyStorage.getAll('feedings').find(f => f.id === id);
+        if (!item) return;
+        document.getElementById('editId').value = id;
+        document.getElementById('feedModalTitle').textContent = '✏️ Edit Feeding';
+        document.getElementById('fDate').value = item.date;
+        document.getElementById('fTime').value = item.time;
+        document.querySelector(`input[name="fType"][value="${item.type}"]`).checked = true;
+        document.getElementById('fQty').value = item.quantity;
+        document.getElementById('fDur').value = item.duration;
+        openModal('feedModal');
+    }
+
+    function deleteFeeding(id) { BabyStorage.delete('feedings', id); showToast('Feeding deleted', 'info'); refreshAll(); }
+
+    function refreshAll() { updateStats(); renderTable(); renderChart(); }
+
+    function updateStats() {
+        const today = BabyStorage.today();
+        const todayFeeds = BabyStorage.getAll('feedings').filter(f => f.date === today);
+        document.getElementById('statCount').textContent = todayFeeds.length;
+        document.getElementById('statQty').textContent = todayFeeds.reduce((s, f) => s + (parseFloat(f.quantity) || 0), 0) + ' ml';
+        document.getElementById('statLast').textContent = todayFeeds.length > 0 ? BabyStorage.formatTime(todayFeeds[0].time) : '--';
+        if (todayFeeds.length > 0) {
+            const last = todayFeeds[0].time.split(':');
+            const nextH = (parseInt(last[0]) + 3) % 24;
+            document.getElementById('statNext').textContent = BabyStorage.formatTime(String(nextH).padStart(2,'0') + ':' + last[1]);
+        } else { document.getElementById('statNext').textContent = '--'; }
+    }
+
+    function renderTable() {
+        const today = BabyStorage.today();
+        let feedings = BabyStorage.getAll('feedings').filter(f => f.date === today);
+        if (currentFilter !== 'all') feedings = feedings.filter(f => f.type === currentFilter);
+        const tbody = document.getElementById('feedingTable');
+        const empty = document.getElementById('emptyState');
+        if (feedings.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        tbody.innerHTML = feedings.map(f => `<tr><td>${BabyStorage.formatTime(f.time)}</td><td>${f.type}</td><td>${f.quantity} ml</td><td>${f.duration} min</td><td><span class="badge badge-${f.status === 'completed' ? 'completed' : 'pending'}">${f.status}</span></td><td><button class="btn btn-icon btn-secondary sm" onclick="editFeeding('${f.id}')"><i class="fas fa-edit"></i></button> <button class="btn btn-icon btn-danger sm" onclick="deleteFeeding('${f.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    }
+
+    function renderChart() {
+        const data = TrackerUtils.getEntriesForDays('feedings', 7).reverse();
+        const chartData = data.map(d => ({ label: d.dayName, value: d.entries.length }));
+        document.getElementById('weeklyChart').innerHTML = TrackerUtils.generateBarChart(chartData, null, v => v);
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parenting Tips — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item active" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search tips..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><h1>Parenting Tips 💡</h1><p class="subtitle">Expert advice for happy parenting</p></div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="sleep">😴 Sleep</button>
+                <button class="filter-btn" data-filter="feeding">🍼 Feeding</button>
+                <button class="filter-btn" data-filter="nutrition">🥦 Nutrition</button>
+                <button class="filter-btn" data-filter="hygiene">🛁 Hygiene</button>
+                <button class="filter-btn" data-filter="safety">🛟 Safety</button>
+                <button class="filter-btn" data-filter="development">🧩 Development</button>
+            </div>
+
+            <div class="tips-grid" id="tipsGrid"></div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="tipModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title" id="tipModalTitle">💡 Tip</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <div id="tipModalBody" style="line-height:1.8;color:var(--text-dark)"></div>
+            <div class="modal-footer"><button class="btn btn-primary" data-close-modal>Got it!</button></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    const tips = [
+        { id:1, category:'sleep', icon:'💤', title:'Consistent Bedtime Routine', text:'Maintain a calm and consistent bedtime routine to help your baby sleep comfortably. Dim the lights, play soft music, and keep the room cool.', full:'A consistent bedtime routine helps regulate your baby\'s internal clock. Try bathing, reading a story, and gentle lullabies. Keep the room dark and at a comfortable temperature (around 20-22°C). White noise machines can also help create a soothing environment. Avoid stimulating activities close to bedtime.' },
+        { id:2, category:'sleep', icon:'🌙', title:'Safe Sleep Environment', text:'Always place your baby on their back to sleep. Use a firm mattress with a fitted sheet. Avoid loose blankets and stuffed animals in the crib.', full:'The "Back to Sleep" position significantly reduces the risk of SIDS. Use a firm, flat sleep surface covered with a fitted sheet. Keep soft objects, toys, and loose bedding away from the sleep area. Consider using a wearable blanket instead of loose blankets. Room-sharing (but not bed-sharing) is recommended for at least the first 6 months.' },
+        { id:3, category:'feeding', icon:'🍼', title:'Feeding on Demand', text:'Watch for hunger cues like lip smacking, rooting, or fussiness. Feed your baby when they show signs of hunger rather than on a strict schedule.', full:'Responsive feeding helps establish a healthy relationship with food. Early hunger cues include stirring, mouth opening, and turning the head. Mid-level cues include stretching, increased physical movement, and hand-to-mouth. Late cues include crying and agitated movements. Try to feed before baby gets too upset, as a calm baby feeds more effectively.' },
+        { id:4, category:'feeding', icon:'🍌', title:'Introducing Solids', text:'Start introducing solid foods around 6 months. Begin with single-ingredient purees and gradually introduce new flavors and textures.', full:'Signs of readiness include sitting up with support, showing interest in food, and losing the tongue-thrust reflex. Start with iron-fortified cereals or pureed vegetables. Introduce one new food every 3-5 days to watch for allergies. Gradually increase texture from smooth purees to mashed, then finger foods. Never force feed — let your baby guide the pace.' },
+        { id:5, category:'nutrition', icon:'🥦', title:'Balanced Baby Diet', text:'Ensure your baby gets a variety of fruits, vegetables, grains, and proteins as they transition to solid foods. Iron-rich foods are especially important.', full:'After 6 months, breast milk or formula alone may not provide enough iron. Include iron-rich foods like fortified cereals, pureed meats, and lentils. Offer a rainbow of fruits and vegetables for diverse nutrients. Avoid added salt and sugar in baby foods. Healthy fats from avocado, olive oil, and full-fat dairy are important for brain development.' },
+        { id:6, category:'nutrition', icon:'💧', title:'Hydration Matters', text:'Breast milk or formula provides adequate hydration for babies under 6 months. After 6 months, offer small sips of water with meals.', full:'Babies under 6 months should not be given water, as breast milk or formula provides all necessary hydration. After starting solids, offer 2-4 ounces of water with meals. Use an open cup or straw cup to develop oral motor skills. Avoid juice until at least 12 months. Monitor wet diapers as an indicator of adequate hydration — 6-8 wet diapers per day is normal.' },
+        { id:7, category:'hygiene', icon:'🛁', title:'Bath Time Basics', text:'Bathe your newborn 2-3 times a week. Use lukewarm water and gentle, fragrance-free baby soap. Always test water temperature first.', full:'Until the umbilical cord stump falls off, stick to sponge baths. Test water temperature with your elbow — it should feel warm, not hot (around 37°C). Support your baby\'s head at all times. Keep bath sessions to 5-10 minutes to prevent skin drying. Apply gentle moisturizer immediately after bath while skin is still damp. Never leave your baby unattended, even for a second.' },
+        { id:8, category:'hygiene', icon:'🧴', title:'Skin Care Essentials', text:'Keep your baby\'s skin moisturized with gentle lotion. Protect from sun exposure and choose breathable, soft cotton clothing.', full:'Baby skin is delicate and prone to dryness. Use fragrance-free, hypoallergenic products. Apply moisturizer within 3 minutes of bathing. Protect baby from direct sunlight — use shade, hats, and lightweight clothing. For babies over 6 months, use mineral-based sunscreen on exposed areas. Change diapers frequently to prevent diaper rash and use barrier cream as needed.' },
+        { id:9, category:'safety', icon:'🛟', title:'Baby-Proofing Home', text:'Cover electrical outlets, secure furniture to walls, install safety gates, and keep small objects out of reach. Check your home for potential hazards.', full:'Get down to your baby\'s eye level to spot hazards. Install outlet covers, cabinet locks, and corner guards. Anchor heavy furniture and TVs to walls. Use safety gates at stairs. Keep blind cords, small objects, and medications out of reach. Set water heater to 48°C max. Install smoke and carbon monoxide detectors. Keep emergency numbers visible.' },
+        { id:10, category:'safety', icon:'🌡️', title:'First Aid Basics', text:'Keep a baby first aid kit ready. Learn infant CPR and choking relief techniques. Know your pediatrician\'s emergency contact number.', full:'Your baby first aid kit should include: digital thermometer, infant acetaminophen (with doctor\'s guidance), saline nose drops, nasal aspirator, bandages, antiseptic, and emergency contact list. Take an infant CPR class — it\'s invaluable. Know the signs of common emergencies: high fever (above 38°C in newborns), difficulty breathing, persistent vomiting, and unusual lethargy.' },
+        { id:11, category:'development', icon:'🧩', title:'Tummy Time', text:'Give your baby supervised tummy time daily to strengthen neck, shoulder, and arm muscles. Start with a few minutes and gradually increase.', full:'Begin tummy time from day one, starting with 3-5 minutes several times a day. Place colorful toys at eye level to encourage reaching. Use a tummy time mat or blanket on the floor. If baby fusses, try shorter sessions more frequently. Tummy time helps prevent flat spots on the head, strengthens muscles needed for rolling and crawling, and promotes visual development.' },
+        { id:12, category:'development', icon:'📚', title:'Talk and Read', text:'Talk, sing, and read to your baby from birth. This helps develop language skills, bonding, and cognitive development.', full:'Babies start learning language from birth. Narrate your daily activities to expose baby to vocabulary. Use exaggerated expressions and varied tones — "parentese" actually helps language development. Read board books with high-contrast images for newborns. Point to and name objects during walks and playtime. Respond to baby\'s coos and babbles as if having a conversation. Sing songs and nursery rhymes — repetition builds language patterns.' }
+    ];
+
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderTips();
+        document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; renderTips(); }); });
+    });
+
+    function renderTips() {
+        const filtered = currentFilter === 'all' ? tips : tips.filter(t => t.category === currentFilter);
+        document.getElementById('tipsGrid').innerHTML = filtered.map(t => `
+            <div class="tip-card ${t.category}">
+                <div class="tip-icon">${t.icon}</div>
+                <div class="tip-category">${t.category}</div>
+                <div class="tip-title">${t.title}</div>
+                <div class="tip-text">${t.text}</div>
+                <button class="btn btn-secondary btn-sm" onclick="showTip(${t.id})"><i class="fas fa-book-open"></i> Read More</button>
+            </div>
+        `).join('');
+    }
+
+    function showTip(id) {
+        const tip = tips.find(t => t.id === id);
+        if (!tip) return;
+        document.getElementById('tipModalTitle').textContent = tip.icon + ' ' + tip.title;
+        document.getElementById('tipModalBody').innerHTML = `
+            <span class="badge badge-upcoming" style="margin-bottom:12px">${tip.category}</span>
+            <p style="font-size:15px;margin-bottom:16px">${tip.full}</p>
+            <div style="background:var(--pastel-purple);padding:16px;border-radius:12px;margin-top:12px">
+                <p style="font-size:13px;font-weight:600;color:var(--text-dark)">💡 Remember: Every baby is unique. Always consult your pediatrician for personalized advice.</p>
+            </div>`;
+        openModal('tipModal');
+    }
+    </script>
+</body>
+</html>

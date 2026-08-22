@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccination — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item active" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><div class="page-header-row"><div><h1>Vaccination Schedule 💉</h1><p class="subtitle">Keep your baby's vaccinations up to date</p></div><button class="btn btn-primary" onclick="openModal('addVaxModal')"><i class="fas fa-plus"></i> Add Vaccine</button></div></div>
+
+            <div class="stats-grid">
+                <div class="stat-card green"><div class="stat-card-header"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div></div><div class="stat-label">Completed</div><div class="stat-value" id="completedCount">0</div></div>
+                <div class="stat-card orange"><div class="stat-card-header"><div class="stat-icon orange"><i class="fas fa-clock"></i></div></div><div class="stat-label">Due Soon</div><div class="stat-value" id="dueSoonCount">0</div></div>
+                <div class="stat-card blue"><div class="stat-card-header"><div class="stat-icon blue"><i class="fas fa-calendar"></i></div></div><div class="stat-label">Upcoming</div><div class="stat-value" id="upcomingCount">0</div></div>
+            </div>
+
+            <div class="filter-bar" id="filterBar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="completed">✅ Completed</button>
+                <button class="filter-btn" data-filter="due-soon">⚠️ Due Soon</button>
+                <button class="filter-btn" data-filter="upcoming">📅 Upcoming</button>
+            </div>
+
+            <div class="content-card">
+                <div class="vaccine-list" id="vaccineList"></div>
+                <div class="empty-state" id="emptyState" style="display:none"><i class="fas fa-syringe"></i><h3>No vaccinations found</h3><p>Add vaccination records to track your baby's immunization.</p></div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="addVaxModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">💉 Add Vaccination</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="addVaxForm">
+                <div class="form-group"><label class="form-label">Vaccine Name</label><input class="form-input" id="vaxName" required placeholder="e.g. DPT 3rd Dose"></div>
+                <div class="form-group"><label class="form-label">Due Date</label><input type="date" class="form-input" id="vaxDate" required></div>
+                <div class="form-group"><label class="form-label">Status</label><div class="option-cards"><div class="option-card"><input type="radio" name="vaxStatus" id="vs1" value="upcoming" checked><label for="vs1">📅 Upcoming</label></div><div class="option-card"><input type="radio" name="vaxStatus" id="vs2" value="due-soon"><label for="vs2">⚠️ Due Soon</label></div><div class="option-card"><input type="radio" name="vaxStatus" id="vs3" value="completed"><label for="vs3">✅ Completed</label></div></div></div>
+                <div class="form-group"><label class="form-label">Notes</label><textarea class="form-textarea" id="vaxNotes" placeholder="Optional notes..."></textarea></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title">🔔 Set Reminder</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="reminderForm">
+                <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="remTitle" required></div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="remDate" required></div><div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="remTime" required value="09:00"></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Set Reminder</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    let currentFilter = 'all';
+    document.addEventListener('DOMContentLoaded', () => {
+        refreshAll();
+        document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; renderList(); }); });
+        document.getElementById('addVaxForm').addEventListener('submit', e => { e.preventDefault();
+            BabyStorage.add('vaccinations', { name: document.getElementById('vaxName').value, dueDate: document.getElementById('vaxDate').value, status: document.querySelector('input[name="vaxStatus"]:checked').value, notes: document.getElementById('vaxNotes').value });
+            closeModal('addVaxModal'); e.target.reset(); refreshAll(); showToast('Vaccination added!', 'success');
+        });
+        document.getElementById('reminderForm').addEventListener('submit', e => { e.preventDefault();
+            BabyStorage.add('reminders', { title: document.getElementById('remTitle').value, type: 'vaccination', date: document.getElementById('remDate').value, time: document.getElementById('remTime').value, repeat: 'Once', active: true });
+            closeModal('reminderModal'); e.target.reset(); showToast('Reminder set!', 'success');
+        });
+    });
+
+    function refreshAll() { updateStats(); renderList(); }
+
+    function updateStats() {
+        const v = BabyStorage.getAll('vaccinations');
+        document.getElementById('completedCount').textContent = v.filter(x => x.status === 'completed').length;
+        document.getElementById('dueSoonCount').textContent = v.filter(x => x.status === 'due-soon').length;
+        document.getElementById('upcomingCount').textContent = v.filter(x => x.status === 'upcoming').length;
+    }
+
+    function renderList() {
+        let vaccines = BabyStorage.getAll('vaccinations');
+        if (currentFilter !== 'all') vaccines = vaccines.filter(v => v.status === currentFilter);
+        const container = document.getElementById('vaccineList'), empty = document.getElementById('emptyState');
+        if (vaccines.length === 0) { container.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        container.innerHTML = vaccines.map(v => {
+            const statusClass = v.status;
+            const actionBtns = v.status !== 'completed' ? `<button class="btn btn-success btn-sm" onclick="markComplete('${v.id}')"><i class="fas fa-check"></i> Complete</button><button class="btn btn-secondary btn-sm" onclick="setReminder('${v.name}','${v.dueDate}')"><i class="fas fa-bell"></i> Remind</button>` : '';
+            return `<div class="vaccine-card"><div class="vaccine-icon ${statusClass}"><i class="fas fa-syringe"></i></div><div class="vaccine-info"><div class="vaccine-name">${v.name}</div><div class="vaccine-date"><i class="fas fa-calendar-alt"></i> ${BabyStorage.formatDate(v.dueDate)}${v.notes ? ' — ' + v.notes : ''}</div></div><span class="badge badge-${statusClass}">${v.status.replace('-', ' ')}</span><div style="display:flex;gap:6px;margin-left:8px">${actionBtns}<button class="btn btn-icon btn-danger sm" onclick="deleteVax('${v.id}')"><i class="fas fa-trash"></i></button></div></div>`;
+        }).join('');
+    }
+
+    function markComplete(id) { BabyStorage.update('vaccinations', id, { status: 'completed' }); refreshAll(); showToast('Vaccination marked as completed! ✅', 'success'); }
+    function deleteVax(id) { BabyStorage.delete('vaccinations', id); refreshAll(); showToast('Vaccination removed', 'info'); }
+    function setReminder(name, date) { document.getElementById('remTitle').value = name + ' — Vaccination'; document.getElementById('remDate').value = date; openModal('reminderModal'); }
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Tracker — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item active" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><div class="page-header-row"><div><h1>Sleep Tracker 🌙</h1><p class="subtitle">Monitor your baby's sleep patterns</p></div><button class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Sleep</button></div></div>
+
+            <div class="stats-grid">
+                <div class="stat-card purple"><div class="stat-card-header"><div class="stat-icon purple"><i class="fas fa-moon"></i></div></div><div class="stat-label">Total Sleep</div><div class="stat-value" id="totalSleep">0h</div><div class="stat-sub" id="totalSleepSub">today</div></div>
+                <div class="stat-card blue"><div class="stat-card-header"><div class="stat-icon blue"><i class="fas fa-cloud-moon"></i></div></div><div class="stat-label">Night Sleep</div><div class="stat-value" id="nightSleep">0h</div></div>
+                <div class="stat-card pink"><div class="stat-card-header"><div class="stat-icon pink"><i class="fas fa-sun"></i></div></div><div class="stat-label">Day Naps</div><div class="stat-value" id="napSleep">0h</div></div>
+                <div class="stat-card green"><div class="stat-card-header"><div class="stat-icon green"><i class="fas fa-chart-simple"></i></div></div><div class="stat-label">Weekly Avg</div><div class="stat-value" id="avgSleep">0h</div></div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-chart-bar"></i> Sleep This Week</h3></div>
+                <div class="chart-container"><div class="bar-chart" id="weeklyChart"></div></div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header"><h3 class="card-title"><i class="fas fa-list"></i> Today's Sleep Log</h3></div>
+                <div class="data-table-wrapper"><table class="data-table"><thead><tr><th>Start</th><th>End</th><th>Duration</th><th>Type</th><th>Actions</th></tr></thead><tbody id="sleepTable"></tbody></table></div>
+                <div class="empty-state" id="emptyState" style="display:none"><i class="fas fa-bed"></i><h3>No sleep records today</h3><p>Add a sleep record to start tracking!</p></div>
+            </div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="sleepModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title" id="sleepModalTitle">🌙 Add Sleep</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="sleepForm">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label class="form-label">Type</label><div class="option-cards"><div class="option-card"><input type="radio" name="sType" id="sT1" value="Night" checked><label for="sT1">🌙 Night</label></div><div class="option-card"><input type="radio" name="sType" id="sT2" value="Nap"><label for="sT2">😴 Nap</label></div></div></div>
+                <div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="sDate"></div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Start Time</label><input type="time" class="form-input" id="sStart" required></div><div class="form-group"><label class="form-label">End Time</label><input type="time" class="form-input" id="sEnd" required></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/tracker.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => { refreshAll(); document.getElementById('sDate').value = getTodayDate();
+        document.getElementById('sleepForm').addEventListener('submit', e => { e.preventDefault();
+            const start = document.getElementById('sStart').value, end = document.getElementById('sEnd').value;
+            let dur = (parseInt(end.split(':')[0])*60+parseInt(end.split(':')[1])) - (parseInt(start.split(':')[0])*60+parseInt(start.split(':')[1])); if(dur<0)dur+=1440;
+            const data = { date: document.getElementById('sDate').value, startTime: start, endTime: end, type: document.querySelector('input[name="sType"]:checked').value, duration: dur };
+            const eid = document.getElementById('editId').value;
+            if(eid){BabyStorage.update('sleepRecords',eid,data);showToast('Updated!','success');}else{BabyStorage.add('sleepRecords',data);showToast('Sleep recorded!','success');}
+            closeModal('sleepModal'); refreshAll(); resetForm();
+        });
+    });
+    function openAddModal(){resetForm();document.getElementById('sleepModalTitle').textContent='🌙 Add Sleep';openModal('sleepModal');}
+    function resetForm(){document.getElementById('sleepForm').reset();document.getElementById('editId').value='';document.getElementById('sDate').value=getTodayDate();}
+    function editSleep(id){const item=BabyStorage.getAll('sleepRecords').find(s=>s.id===id);if(!item)return;document.getElementById('editId').value=id;document.getElementById('sleepModalTitle').textContent='✏️ Edit Sleep';document.getElementById('sDate').value=item.date;document.getElementById('sStart').value=item.startTime;document.getElementById('sEnd').value=item.endTime;document.querySelector(`input[name="sType"][value="${item.type}"]`).checked=true;openModal('sleepModal');}
+    function deleteSleep(id){BabyStorage.delete('sleepRecords',id);showToast('Deleted','info');refreshAll();}
+    function refreshAll(){updateStats();renderTable();renderChart();}
+    function updateStats(){
+        const today=BabyStorage.today(),td=BabyStorage.getAll('sleepRecords').filter(s=>s.date===today);
+        const total=td.reduce((s,r)=>s+(r.duration||0),0);
+        const night=td.filter(r=>r.type==='Night').reduce((s,r)=>s+(r.duration||0),0);
+        const nap=td.filter(r=>r.type==='Nap').reduce((s,r)=>s+(r.duration||0),0);
+        document.getElementById('totalSleep').textContent=TrackerUtils.formatDuration(total);
+        document.getElementById('nightSleep').textContent=TrackerUtils.formatDuration(night);
+        document.getElementById('napSleep').textContent=TrackerUtils.formatDuration(nap);
+        const weekData=TrackerUtils.getEntriesForDays('sleepRecords',7);
+        const weekTotal=weekData.reduce((s,d)=>s+d.entries.reduce((t,r)=>t+(r.duration||0),0),0);
+        document.getElementById('avgSleep').textContent=TrackerUtils.formatDuration(Math.round(weekTotal/7));
+    }
+    function renderTable(){
+        const today=BabyStorage.today(),td=BabyStorage.getAll('sleepRecords').filter(s=>s.date===today);
+        const tbody=document.getElementById('sleepTable'),empty=document.getElementById('emptyState');
+        if(td.length===0){tbody.innerHTML='';empty.style.display='block';return;}
+        empty.style.display='none';
+        tbody.innerHTML=td.map(s=>`<tr><td>${BabyStorage.formatTime(s.startTime)}</td><td>${BabyStorage.formatTime(s.endTime)}</td><td>${TrackerUtils.formatDuration(s.duration)}</td><td><span class="badge badge-${s.type==='Night'?'upcoming':'completed'}">${s.type}</span></td><td><button class="btn btn-icon btn-secondary sm" onclick="editSleep('${s.id}')"><i class="fas fa-edit"></i></button> <button class="btn btn-icon btn-danger sm" onclick="deleteSleep('${s.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('');
+    }
+    function renderChart(){
+        const data=TrackerUtils.getEntriesForDays('sleepRecords',7).reverse();
+        const chartData=data.map(d=>{const mins=d.entries.reduce((t,r)=>t+(r.duration||0),0);return{label:d.dayName,value:mins};});
+        document.getElementById('weeklyChart').innerHTML=TrackerUtils.generateBarChart(chartData,null,v=>TrackerUtils.formatDuration(v));
+    }
+    </script>
+</body>
+</html>

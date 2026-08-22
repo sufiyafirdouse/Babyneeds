@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders — BabyNeeds</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar"><div class="sidebar-header"><div class="logo"><i class="fas fa-baby"></i><span>BabyNeeds</span></div><button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button></div><nav class="sidebar-nav"><a href="index.html" class="nav-item" data-page="home"><i class="fas fa-home"></i><span>Home</span></a><a href="baby.html" class="nav-item" data-page="baby"><i class="fas fa-baby-carriage"></i><span>My Baby</span></a><a href="feeding.html" class="nav-item" data-page="feeding"><i class="fas fa-bottle-water"></i><span>Feeding</span></a><a href="diaper.html" class="nav-item" data-page="diaper"><i class="fas fa-toilet-paper"></i><span>Diaper</span></a><a href="sleep.html" class="nav-item" data-page="sleep"><i class="fas fa-moon"></i><span>Sleep</span></a><a href="growth.html" class="nav-item" data-page="growth"><i class="fas fa-chart-line"></i><span>Growth</span></a><a href="health.html" class="nav-item" data-page="health"><i class="fas fa-heart-pulse"></i><span>Health</span></a><a href="vaccination.html" class="nav-item" data-page="vaccination"><i class="fas fa-syringe"></i><span>Vaccination</span></a><a href="reminders.html" class="nav-item active" data-page="reminders"><i class="fas fa-bell"></i><span>Reminders</span></a><a href="milestones.html" class="nav-item" data-page="milestones"><i class="fas fa-star"></i><span>Milestones</span></a><a href="shop.html" class="nav-item" data-page="shop"><i class="fas fa-shopping-bag"></i><span>Baby Shop</span></a><a href="tips.html" class="nav-item" data-page="tips"><i class="fas fa-lightbulb"></i><span>Parenting Tips</span></a><a href="settings.html" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>Settings</span></a></nav></aside>
+        <main class="main-content">
+            <header class="main-header"><button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button><div class="header-search"><i class="fas fa-search"></i><input type="text" placeholder="Search..."></div><div class="header-right"><div class="notification-wrapper"><button class="notification-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge" id="notifBadge">3</span></button><div class="notification-dropdown" id="notificationDropdown"><div class="notif-header"><h4>Notifications</h4><button class="mark-read-btn" id="markAllRead">Mark all read</button></div><div class="notif-list" id="notifList"></div></div></div><div class="baby-profile-mini"><div class="baby-avatar-mini"><i class="fas fa-baby"></i></div><div class="baby-info-mini"><span class="baby-name-mini" id="headerBabyName">Aarav</span><span class="baby-age-mini" id="headerBabyAge">6 months</span></div></div></div></header>
+
+            <div class="page-header"><div class="page-header-row"><div><h1>Reminders 🔔</h1><p class="subtitle">Never miss important baby care moments</p></div><button class="btn btn-primary" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Reminder</button></div></div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="feeding">🍼 Feeding</button>
+                <button class="filter-btn" data-filter="medicine">💊 Medicine</button>
+                <button class="filter-btn" data-filter="vaccination">💉 Vaccination</button>
+                <button class="filter-btn" data-filter="doctor">👨‍⚕️ Doctor</button>
+                <button class="filter-btn" data-filter="sleep">🌙 Sleep</button>
+                <button class="filter-btn" data-filter="bath">🛁 Bath</button>
+            </div>
+
+            <div class="reminders-grid" id="remindersGrid"></div>
+            <div class="empty-state" id="emptyState" style="display:none"><i class="fas fa-bell-slash"></i><h3>No reminders found</h3><p>Create a reminder to stay on top of baby care!</p></div>
+
+            <footer class="app-footer"><p>BabyNeeds — Making everyday baby care simpler 💗</p></footer>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3 class="modal-title" id="remModalTitle">🔔 Add Reminder</h3><button class="modal-close" data-close-modal><i class="fas fa-times"></i></button></div>
+            <form id="reminderForm">
+                <input type="hidden" id="editId">
+                <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="remTitle" required placeholder="e.g. Morning Feeding"></div>
+                <div class="form-group"><label class="form-label">Type</label>
+                    <select class="form-select" id="remType"><option value="feeding">🍼 Feeding</option><option value="medicine">💊 Medicine</option><option value="vaccination">💉 Vaccination</option><option value="doctor">👨‍⚕️ Doctor Visit</option><option value="sleep">🌙 Sleep</option><option value="bath">🛁 Bath</option></select>
+                </div>
+                <div class="form-row"><div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="remTime" required></div><div class="form-group"><label class="form-label">Date</label><input type="date" class="form-input" id="remDate"></div></div>
+                <div class="form-group"><label class="form-label">Repeat</label><div class="option-cards"><div class="option-card"><input type="radio" name="remRepeat" id="rr1" value="Once" checked><label for="rr1">Once</label></div><div class="option-card"><input type="radio" name="remRepeat" id="rr2" value="Daily"><label for="rr2">Daily</label></div><div class="option-card"><input type="radio" name="remRepeat" id="rr3" value="Weekly"><label for="rr3">Weekly</label></div><div class="option-card"><input type="radio" name="remRepeat" id="rr4" value="Monthly"><label for="rr4">Monthly</label></div></div></div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-close-modal>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    let currentFilter = 'all';
+    const typeIcons = { feeding: '🍼', medicine: '💊', vaccination: '💉', doctor: '👨‍⚕️', sleep: '🌙', bath: '🛁' };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('remDate').value = new Date().toISOString().split('T')[0];
+        renderReminders();
+        document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; renderReminders(); }); });
+        document.getElementById('reminderForm').addEventListener('submit', e => { e.preventDefault();
+            const data = { title: document.getElementById('remTitle').value, type: document.getElementById('remType').value, time: document.getElementById('remTime').value, date: document.getElementById('remDate').value, repeat: document.querySelector('input[name="remRepeat"]:checked').value, active: true };
+            const eid = document.getElementById('editId').value;
+            if (eid) { BabyStorage.update('reminders', eid, data); showToast('Reminder updated!', 'success'); } else { BabyStorage.add('reminders', data); showToast('Reminder created!', 'success'); }
+            closeModal('reminderModal'); resetForm(); renderReminders();
+        });
+    });
+
+    function openAddModal() { resetForm(); document.getElementById('remModalTitle').textContent = '🔔 Add Reminder'; openModal('reminderModal'); }
+    function resetForm() { document.getElementById('reminderForm').reset(); document.getElementById('editId').value = ''; document.getElementById('remDate').value = new Date().toISOString().split('T')[0]; }
+
+    function editReminder(id) {
+        const r = BabyStorage.getAll('reminders').find(x => x.id === id); if (!r) return;
+        document.getElementById('editId').value = id;
+        document.getElementById('remModalTitle').textContent = '✏️ Edit Reminder';
+        document.getElementById('remTitle').value = r.title;
+        document.getElementById('remType').value = r.type;
+        document.getElementById('remTime').value = r.time;
+        document.getElementById('remDate').value = r.date;
+        const repRadio = document.querySelector(`input[name="remRepeat"][value="${r.repeat}"]`);
+        if (repRadio) repRadio.checked = true;
+        openModal('reminderModal');
+    }
+
+    function deleteReminder(id) { if (!confirm('Delete this reminder?')) return; BabyStorage.delete('reminders', id); renderReminders(); showToast('Reminder deleted', 'info'); }
+
+    function toggleReminder(id) {
+        const r = BabyStorage.getAll('reminders').find(x => x.id === id); if (!r) return;
+        BabyStorage.update('reminders', id, { active: !r.active });
+        renderReminders();
+        showToast(r.active ? 'Reminder deactivated' : 'Reminder activated', 'success');
+    }
+
+    function renderReminders() {
+        let reminders = BabyStorage.getAll('reminders');
+        if (currentFilter !== 'all') reminders = reminders.filter(r => r.type === currentFilter);
+        const grid = document.getElementById('remindersGrid'), empty = document.getElementById('emptyState');
+        if (reminders.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+        empty.style.display = 'none';
+        grid.innerHTML = reminders.map(r => `
+            <div class="reminder-card" style="${!r.active ? 'opacity:0.5' : ''}">
+                <div class="reminder-icon ${r.type}"><span style="font-size:20px">${typeIcons[r.type] || '🔔'}</span></div>
+                <div class="reminder-info">
+                    <div class="reminder-title">${r.title}</div>
+                    <div class="reminder-meta"><i class="fas fa-clock"></i> ${BabyStorage.formatTime(r.time)} · ${BabyStorage.formatDate(r.date)} · ${r.repeat}</div>
+                </div>
+                <div class="reminder-actions">
+                    <label class="toggle-switch"><input type="checkbox" ${r.active ? 'checked' : ''} onchange="toggleReminder('${r.id}')"><span class="toggle-slider"></span></label>
+                    <button class="btn btn-icon btn-secondary sm" onclick="editReminder('${r.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-icon btn-danger sm" onclick="deleteReminder('${r.id}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `).join('');
+    }
+    </script>
+</body>
+</html>
